@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Truyện Ngắn Việt Nam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+        header {
+            background: #222;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        nav {
+            background: #444;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .story-card {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+        .story-card:last-child {
+            border-bottom: none;
+        }
+        .story-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .btn {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+        #readerBox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        #reader {
+            background: white;
+            max-width: 700px;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Truyện Ngắn Việt Nam</h1>
+        <p>Website dành cho đọc truyện ngắn online</p>
+    </header>
+
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#stories">Danh sách truyện</a>
+        <a href="#send">Gửi truyện</a>
+    </nav>
+
+    <div class="container" id="home">
+        <h2>Giới thiệu</h2>
+        <p>Đây là website truyện ngắn đơn giản, phù hợp để nộp bài hoặc học làm web cơ bản.</p>
+    </div>
+
+    <div class="container" id="stories">
+        <h2>Danh sách truyện</h2>
+
+        <div class="story-card">
+            <div class="story-title">Chiếc Lá Cuối Cùng</div>
+            <p class="story-desc">Một câu chuyện cảm động về niềm tin và sự hi sinh.</p>
+            <button class="btn" onclick="readStory('Chiếc Lá Cuối Cùng', 'Nội dung truyện sẽ nằm ở đây...')">Đọc truyện</button>
+        </div>
+
+        <div class="story-card">
+            <div class="story-title">Hai Đứa Trẻ</div>
+            <p class="story-desc">Khung cảnh phố huyện nghèo và những ước mơ bé nhỏ.</p>
+            <button class="btn" onclick="readStory('Hai Đứa Trẻ', 'Nội dung mẫu...')">Đọc truyện</button>
+        </div>
+    </div>
+
+    <div class="container" id="send">
+        <h2>Gửi truyện</h2>
+        <p>Chức năng này chỉ là demo để nộp bài.</p>
+        <button class="btn" onclick="alert('Gửi truyện thành công (demo)')">Gửi truyện</button>
+    </div>
+
+    <div id="readerBox" onclick="closeReader()">
+        <div id="reader" onclick="event.stopPropagation()">
+            <h2 id="readerTitle"></h2>
+            <p id="readerContent"></p>
+            <button class="btn" onclick="closeReader()">Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        function readStory(title, content) {
+            document.getElementById('readerTitle').textContent = title;
+            document.getElementById('readerContent').textContent = content;
+            document.getElementById('readerBox').style.display = 'flex';
+        }
+
+        function closeReader() {
+            document.getElementById('readerBox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
